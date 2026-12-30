@@ -1,0 +1,64 @@
+
+name: Validar catalogo MCUChronoGuia
+
+on:
+  push:
+    paths:
+      - "catalogo/**"
+      - ".github/workflows/validar-catalogo.yml"
+
+  schedule:
+    - cron: "0 12 * * 1"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    name: Verificar arquivos do catalogo
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar repositorio
+        uses: actions/checkout@v4
+
+      - name: Verificar JSON
+        run: |
+          python -m json.tool catalogo/obras.json > /dev/null
+          python -m json.tool catalogo/fontes.json > /dev/null
+
+      - name: Conferir estrutura do catalogo
+        run: |
+          python - <<'PY'
+          import json
+
+          with open("catalogo/obras.json", encoding="utf-8") as f:
+              catalogo = json.load(f)
+
+          obras = catalogo.get("obras", [])
+
+          assert isinstance(obras, list), "A lista de obras esta invalida."
+          assert len(obras) > 0, "O catalogo esta vazio."
+
+          ids = [obra["id"] for obra in obras]
+          assert len(ids) == len(set(ids)), "Existem IDs duplicados."
+
+          obrigatorios = [
+              "id",
+              "titulo",
+              "tipo",
+              "anoLancamento",
+              "ordemCronologica",
+              "universo"
+          ]
+
+          for obra in obras:
+              for campo in obrigatorios:
+                  assert campo in obra, (
+                      f"Campo {campo} ausente em {obra.get('id', 'obra desconhecida')}"
+                  )
+
+          print(f"Catalogo valido: {len(obras)} obras.")
+          PY
