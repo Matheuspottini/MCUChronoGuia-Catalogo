@@ -1,0 +1,29 @@
+{
+  "versao": 1,
+  "fontes": [
+    {
+      "id": "marvel_oficial",
+      "nome": "Marvel Entertainment",
+      "url": "https://www.marvel.com/",
+      "tipo": "OFICIAL",
+      "prioridade": 1,
+      "ativo": true
+    },
+    {
+      "id": "marvel_studios",
+      "nome": "Marvel Studios",
+      "url": "https://www.marvel.com/movies",
+      "tipo": "OFICIAL",
+      "prioridade": 1,
+      "ativo": true
+    },
+    {
+      "id": "the_walt_disney_company",
+      "nome": "The Walt Disney Company",
+      "url": "https://thewaltdisneycompany.com/",
+      "tipo": "OFICIAL",
+      "prioridade": 2,
+      "ativo": true
+    }
+  ]
+}
